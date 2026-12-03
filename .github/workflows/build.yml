@@ -3,6 +3,7 @@ on: [push, workflow_dispatch]
 jobs:
   deb:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Gerar .deb
@@ -10,11 +11,11 @@ jobs:
       - name: Instalar o pacote
         run: |
           sudo apt-get update
-          sudo apt-get install -y ./build/*.deb xvfb ffmpeg
+          sudo apt-get install -y --no-install-recommends ./build/*.deb xvfb xauth ffmpeg libgl1-mesa-dri
       - name: Testar
         run: |
           ffmpeg -loglevel error -f lavfi -i testsrc=duration=5:size=320x240 -f lavfi -i sine=duration=5 -shortest /tmp/v.mp4
-          xvfb-run -a python3 tests/smoke.py /tmp/v.mp4
+          timeout 120 xvfb-run -a python3 tests/smoke.py /tmp/v.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: OmniView-deb
