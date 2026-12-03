@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OmniView
+Comment=Player e visualizador
+Exec=omniview %F
+Icon=multimedia-player
+Terminal=false
+Categories=AudioVideo;Player;Viewer;
+MimeType=video/mp4;video/x-matroska;video/webm;audio/mpeg;audio/flac;audio/x-wav;audio/x-mpegurl;image/jpeg;image/png;image/webp;
